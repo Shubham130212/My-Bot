@@ -31,7 +31,10 @@ function App() {
     setLoading(true)
 
     try {
-      const response = await fetch('http://localhost:8000/generate-response', {
+      const apiBaseUrl = import.meta.env.VITE_API_BASE_URL
+      console.log('apiBaseUrl',apiBaseUrl);
+      
+      const response = await fetch(`${apiBaseUrl}/generate-response`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt })
