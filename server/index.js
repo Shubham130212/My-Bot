@@ -26,6 +26,13 @@ app.post('/generate-response', async (req, res) => {
     )
 })
 
+app.get('/', (req, res) => {
+    res.send({
+        status: true,
+        message: 'Backend is running successfully!'
+    });
+});
+
 app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
